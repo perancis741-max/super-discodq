@@ -1,3 +1,4 @@
+
 FROM eclipse-temurin:17-jdk-jammy
 
 # ── System deps ────────────────────────────────────────────────────────
@@ -21,7 +22,7 @@ RUN yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --licenses > /de
 # ── apktool ──────────────────────────────────────────────────────────────
 RUN mkdir -p /opt/tools && \
     wget -q https://raw.githubusercontent.com/iBotPeaches/Apktool/master/scripts/linux/apktool -O /usr/local/bin/apktool-wrapper && \
-    wget -q https://bitbucket.org/iBotPeaches/apktool/downloads/apktool_2.9.3.jar -O /opt/tools/apktool.jar
+    wget -q https://github.com/iBotPeaches/Apktool/releases/download/v2.9.3/apktool_2.9.3.jar -O /opt/tools/apktool.jar
 
 # ── App ──────────────────────────────────────────────────────────────────
 WORKDIR /app
