@@ -28,9 +28,12 @@ def _run(cmd, cwd=None):
 # ── 1. Ringkasan cepat (tanpa decode penuh) ───────────────────────────────
 def summarize_apk(apk_path: str) -> dict:
     try:
-        from androguard.core.bytecodes.apk import APK
+        from androguard.core.apk import APK          # androguard >= 4.0
     except ImportError:
-        raise ProcessingError("androguard belum terinstall (pip install androguard)")
+        try:
+            from androguard.core.bytecodes.apk import APK   # androguard < 4.0
+        except ImportError:
+            raise ProcessingError("androguard belum terinstall (pip install androguard)")
 
     a = APK(apk_path)
     return {
